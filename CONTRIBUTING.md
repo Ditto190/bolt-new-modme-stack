@@ -39,7 +39,7 @@ Take a look at how [Bolt uses the AI SDK](https://github.com/stackblitz/bolt.new
 
 Before you begin, ensure you have the following installed:
 
-- Node.js (v20.15.1)
+- Node.js (v20.15.1 recommended; matches CI and the reusable setup action)
 - pnpm (v9.4.0)
 
 ## Setup
@@ -56,7 +56,13 @@ git clone https://github.com/stackblitz/bolt.new.git
 pnpm install
 ```
 
-3. Create a `.env.local` file in the root directory and add your Anthropic API key:
+3. Copy the checked-in example env file and add your Anthropic API key:
+
+```bash
+cp .env.example .env.local
+```
+
+4. Update `.env.local`:
 
 ```
 ANTHROPIC_API_KEY=XXX
@@ -69,6 +75,16 @@ VITE_LOG_LEVEL=debug
 ```
 
 **Important**: Never commit your `.env.local` file to version control. It's already included in .gitignore.
+
+## Self-hosting notes
+
+- `pnpm run dev` uses your local shell environment for server-side secrets and the Vite dev server for the client app.
+- `pnpm run start` and `pnpm run preview` use `bindings.sh` to translate `.env.local` values into Wrangler Pages bindings for local production-style testing.
+- If `pnpm run start` exits early, confirm that `.env.local` exists and that `ANTHROPIC_API_KEY` is set.
+- Additional operational guidance lives in:
+  - `/docs/architecture/modme-bolt-integration.md`
+  - `/docs/self-hosting/production-checklist.md`
+  - `/docs/troubleshooting/webcontainer-limitations.md`
 
 ## Available Scripts
 
